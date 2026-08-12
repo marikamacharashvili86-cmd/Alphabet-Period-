@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   Orton-Gillingham Dyslexia Literacy Studio Stylesheet
+   Designed for Dyslexic Learners (Ages 8-10)
+   ========================================================================== */
+
+/* 1. CSS VARIABLES & THEMES */
+:root {
+    /* Fonts */
+    --font-family: 'Lexend', sans-serif;
+    --font-size-base: 18px;
+    --letter-spacing: 0.05em;
+    --word-spacing: 0.12em;
+    --line-height: 1.7;
+
+    /* Theme - Default Cream */
+    --bg-main: #FAF8F3;
+    --bg-card: #FFFFFF;
+    --bg-card-subtle: #F3EFE6;
+    --text-main: #1E293B;
+    --text-muted: #475569;
+    --border-color: #E2E8F0;
+
+    /* Colors */
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --primary-light: #EEF2FF;
+    
+    --vowel-color: #BE123C;
+    --vowel-bg: #FFE4E6;
+    --vowel-border: #FDA4AF;
+
+    --consonant-color: #1D4ED8;
+    --consonant-bg: #DBEAFE;
+    --consonant-border: #93C5FD;
+
+    --success: #15803D;
+    --success-bg: #DCFCE7;
+    --warning: #B45309;
+    --warning-bg: #FEF3C7;
+
+    /* Shadows & Radii */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.1);
+    
+    --transition-fast: all 0.2s ease;
+    --transition-bounce: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Theme Classes */
+body.theme-cream {
+    --bg-main: #FAF8F3;
+    --bg-card: #FFFFFF;
+    --bg-card-subtle: #F3EFE6;
+    --text-main: #1E293B;
+}
+
+body.theme-mint {
+    --bg-main: #F0FDF4;
+    --bg-card: #FFFFFF;
+    --bg-card-subtle: #DCFCE7;
+    --text-main: #064E3B;
+}
+
+body.theme-lavender {
+    --bg-main: #F7F5FF;
+    --bg-card: #FFFFFF;
+    --bg-card-subtle: #EDE9FE;
+    --text-main: #3B0764;
+}
+
+body.theme-sky {
+    --bg-main: #F0F9FF;
+    --bg-card: #FFFFFF;
+    --bg-card-subtle: #E0F2FE;
+    --text-main: #0C4A6E;
+}
+
+body.theme-dark {
+    --bg-main: #0F172A;
+    --bg-card: #1E293B;
+    --bg-card-subtle: #334155;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: #475569;
+}
+
+/* Font Classes */
+body.font-lexend { --font-family: 'Lexend', sans-serif; }
+body.font-outfit { --font-family: 'Outfit', sans-serif; }
+body.font-inter { --font-family: 'Inter', sans-serif; }
+
+/* Text Size Classes */
+body.text-normal { --font-size-base: 17px; }
+body.text-large { --font-size-base: 20px; }
+body.text-xlarge { --font-size-base: 23px; }
+
+/* Spacing Classes */
+body.spacing-normal { --letter-spacing: 0.03em; --word-spacing: 0.08em; }
+body.spacing-wide { --letter-spacing: 0.07em; --word-spacing: 0.16em; }
+body.spacing-xwide { --letter-spacing: 0.12em; --word-spacing: 0.24em; }
+
+/* Reset & Global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    letter-spacing: var(--letter-spacing);
+    word-spacing: var(--word-spacing);
+    line-height: var(--line-height);
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 2. APP HEADER & TOOLBAR */
+.app-header {
+    background: var(--bg-card);
+    border-bottom: 2px solid var(--border-color);
+    padding: 16px 0;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    width: 94%;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 32px;
+    background: var(--primary-light);
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+}
+
+.brand-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Accessibility Toolbar */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-card-subtle);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+}
+
+.tool-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tool-select {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.tool-select:focus {
+    border-color: var(--primary);
+}
+
+.tool-slider {
+    width: 90px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* 3. CLASS NAVIGATION TABS */
+.class-nav-bar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 0;
+}
+
+.class-nav-container {
+    display: flex;
+    gap: 16px;
+}
+
+.class-tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+    background: var(--bg-card-subtle);
+    color: var(--text-main);
+    font-family: inherit;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    text-align: left;
+}
+
+.class-tab:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.class-tab.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-md);
+}
+
+.tab-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    margin-bottom: 4px;
+}
+
+.class-tab:not(.active) .tab-badge {
+    background: var(--border-color);
+    color: var(--text-muted);
+}
+
+.tab-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.tab-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+/* 4. MAIN CONTENT & ORTON-GILLINGHAM STEPPER */
+.main-content {
+    margin-top: 24px;
+}
+
+/* O-G Stepper Bar */
+.og-stepper {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+}
+
+.stepper-track {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    overflow-x: auto;
+}
+
+.step-btn {
+    flex: 1;
+    min-width: 140px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+}
+
+.step-btn:hover {
+    background: var(--bg-card-subtle);
+}
+
+.step-btn.active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--border-color);
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.step-btn.active .step-num {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+/* Class Banner Header Card */
+.class-header-card {
+    background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+    border: 2px solid #C7D2FE;
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+body.theme-dark .class-header-card {
+    background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
+    border-color: #4338CA;
+}
+
+.class-pill {
+    display: inline-block;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    margin-bottom: 8px;
+}
+
+.class-main-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.class-desc {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 750px;
+}
+
+/* Buttons System */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition-bounce);
+    user-select: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-secondary {
+    background: var(--bg-card-subtle);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.btn-audio {
+    background: #0284C7;
+    color: #FFFFFF;
+}
+.btn-audio:hover { background: #0369A1; }
+
+.btn-success {
+    background: var(--success);
+    color: #FFFFFF;
+}
+
+.btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+.btn-lg { padding: 14px 26px; font-size: 1.1rem; }
+.btn-xl { padding: 18px 36px; font-size: 1.25rem; border-radius: var(--radius-lg); }
+
+/* Step Section Layout */
+.step-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.step-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 5. INSTRUCTION BOX (Written & Oral Dual Mode) */
+.instruction-box {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-left: 6px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 18px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.instruction-icon {
+    font-size: 28px;
+}
+
+.instruction-content {
+    flex: 1;
+}
+
+.instruction-content h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.instruction-content p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* 6. STEP 1: VISUAL & AUDITORY LETTER CARDS */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.letter-card {
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-bounce);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.letter-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+}
+
+/* Vowel vs Consonant Badge Styling */
+.letter-card.is-vowel {
+    border-color: var(--vowel-border);
+    background: linear-gradient(180deg, var(--bg-card) 60%, var(--vowel-bg) 100%);
+}
+
+.letter-card.is-consonant {
+    border-color: var(--consonant-border);
+    background: linear-gradient(180deg, var(--bg-card) 60%, var(--consonant-bg) 100%);
+}
+
+.phoneme-type-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+}
+
+.is-vowel .phoneme-type-tag {
+    background: var(--vowel-bg);
+    color: var(--vowel-color);
+    border: 1px solid var(--vowel-border);
+}
+
+.is-consonant .phoneme-type-tag {
+    background: var(--consonant-bg);
+    color: var(--consonant-color);
+    border: 1px solid var(--consonant-border);
+}
+
+.letter-display {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 10px 0 16px;
+}
+
+.is-vowel .letter-display { color: var(--vowel-color); }
+.is-consonant .letter-display { color: var(--consonant-color); }
+
+.letter-keyword-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--bg-card-subtle);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+}
+
+.anchor-icon {
+    font-size: 40px;
+}
+
+.anchor-info {
+    text-align: left;
+}
+
+.anchor-word {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.anchor-phoneme {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* Dyslexia b/d confusion strategy helper card */
+.bd-helper-card {
+    background: var(--warning-bg);
+    border: 2px dashed var(--warning);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    margin-top: 20px;
+}
+
+.bd-helper-header {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--warning);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bd-helper-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.bd-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #FFFFFF;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+}
+
+.bd-letter {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    width: 50px;
+    text-align: center;
+}
+
+/* 7. STEP 2: TRACING WORKSPACE */
+.letter-selector-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.trace-select-btn {
+    font-size: 1.5rem;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.trace-select-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+    transform: scale(1.05);
+}
+
+.tracing-workspace {
+    display: flex;
+    justify-content: center;
+}
+
+.canvas-card {
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 660px;
+}
+
+.canvas-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tool-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 0 0 2px var(--border-color);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.color-dot.active {
+    transform: scale(1.2);
+    box-shadow: 0 0 0 3px var(--primary);
+}
+
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: #FFFDF8;
+    border: 2px dashed #CBD5E1;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+.canvas-guide-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15rem;
+    font-weight: 800;
+    color: rgba(148, 163, 184, 0.25);
+    user-select: none;
+    pointer-events: none;
+    font-family: 'Lexend', sans-serif;
+}
+
+#tracingCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.tracing-footer {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.tracing-tip {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* 8. STEP 3: SYLLABLE BLENDING BOARD */
+.syllables-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .syllables-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.syllable-picker-panel {
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.syllable-picker-panel h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.syllable-badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.syllable-chip {
+    padding: 10px 18px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+    background: var(--bg-card-subtle);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition-bounce);
+}
+
+.syllable-chip:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.syllable-chip.active {
+    background: var(--primary);
+    color: #FFFFFF;
+    border-color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.blending-deck {
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.deck-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.deck-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.sound-tiles-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin: 20px 0 32px;
+}
+
+.sound-tile {
+    width: 100px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card-subtle);
+    border: 3px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    font-size: 3.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-md);
+}
+
+.sound-tile:hover {
+    transform: scale(1.08);
+    border-color: var(--primary);
+}
+
+.sound-tile.is-vowel {
+    color: var(--vowel-color);
+    border-color: var(--vowel-border);
+    background: var(--vowel-bg);
+}
+
+.sound-tile.is-consonant {
+    color: var(--consonant-color);
+    border-color: var(--consonant-border);
+    background: var(--consonant-bg);
+}
+
+.sound-tile.speaking {
+    animation: tilePulse 0.5s infinite alternate;
+    box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.4);
+}
+
+@keyframes tilePulse {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.15); }
+}
+
+.audio-wave-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 8px 16px;
+    background: var(--primary-light);
+    border-radius: var(--radius-full);
+}
+
+.wave-bar {
+    width: 4px;
+    height: 18px;
+    background: var(--primary);
+    border-radius: 2px;
+    animation: waveAnim 0.6s infinite alternate;
+}
+
+.wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes waveAnim {
+    from { height: 6px; }
+    to { height: 22px; }
+}
+
+.wave-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-left: 8px;
+}
+
+/* 9. STEP 4: AUDITORY DISCRIMINATION GAME */
+.game-card {
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.score-badge { color: var(--warning); }
+.streak-badge { color: var(--primary); }
+
+.game-prompt-area {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.pulse {
+    animation: buttonPulse 2s infinite;
+}
+
+@keyframes buttonPulse {
+    0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+    70% { box-shadow: 0 0 0 16px rgba(79, 70, 229, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+
+.prompt-hint {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.game-options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.game-opt-btn {
+    padding: 24px;
+    font-size: 3rem;
+    font-weight: 800;
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--border-color);
+    background: var(--bg-card-subtle);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-sm);
+}
+
+.game-opt-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.feedback-box {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    background: var(--success-bg);
+    border: 2px solid var(--success);
+}
+
+.feedback-text {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--success);
+    margin-bottom: 12px;
+}
+
+/* 10. STEP 5: DICTATION & SYLLABLE BUILDER */
+.dictation-workspace {
+    display: flex;
+    justify-content: center;
+}
+
+.dictation-card {
+    background: var(--bg-card);
+    border: 3px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+}
+
+.dictation-prompt {
+    margin-bottom: 24px;
+}
+
+.dictation-target-blur {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    margin-top: 8px;
+}
+
+.answer-slots-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.answer-slot {
+    width: 80px;
+    height: 90px;
+    border: 3px dashed var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.tactile-keyboard {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.key-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: var(--radius-md);
+    border: 3px solid var(--border-color);
+    background: var(--bg-card-subtle);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition-bounce);
+}
+
+.key-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.dictation-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* 11. COMPLETION MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.modal-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.certificate-badge {
+    margin: 24px 0;
+    padding: 24px;
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    border: 3px solid #F59E0B;
+    border-radius: var(--radius-md);
+}
+
+.cert-icon {
+    font-size: 60px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.hidden {
+    display: none !important;
+}

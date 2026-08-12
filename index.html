@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orton-Gillingham Dyslexia Literacy Studio | Class 1 & 2</title>
+    <meta name="description" content="A multi-modal Orton-Gillingham reading and phonics lesson suite for dyslexic students aged 8-10 featuring Class 1 (Aa, Bb, Cc) and Class 2 (Dd, Ee, Ff).">
+    
+    <!-- Google Fonts for Dyslexia Accessibility -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-cream font-lexend spacing-wide">
+
+    <!-- Top Accessibility & Control Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon">✨</div>
+                <div>
+                    <h1 class="brand-title">Orton-Gillingham Dyslexia Studio</h1>
+                    <p class="brand-subtitle">Multi-Modal Phonics & Literacy • Ages 8–10</p>
+                </div>
+            </div>
+
+            <!-- Accessibility Toolbar -->
+            <div class="toolbar">
+                <div class="tool-group">
+                    <label for="fontSelect">🔤 Font:</label>
+                    <select id="fontSelect" class="tool-select">
+                        <option value="font-lexend" selected>Lexend (Dyslexia Friendly)</option>
+                        <option value="font-outfit">Outfit (Clean Sans)</option>
+                        <option value="font-inter">Inter (High Contrast)</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <label for="textSizeSelect">📏 Size:</label>
+                    <select id="textSizeSelect" class="tool-select">
+                        <option value="text-normal">Normal</option>
+                        <option value="text-large" selected>Large (Recommended)</option>
+                        <option value="text-xlarge">Extra Large</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <label for="spacingSelect">↔️ Spacing:</label>
+                    <select id="spacingSelect" class="tool-select">
+                        <option value="spacing-normal">Normal</option>
+                        <option value="spacing-wide" selected>Wide</option>
+                        <option value="spacing-xwide">Extra Wide</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <label for="themeSelect">🎨 Background:</label>
+                    <select id="themeSelect" class="tool-select">
+                        <option value="theme-cream" selected>Warm Cream (Soft)</option>
+                        <option value="theme-mint">Gentle Mint</option>
+                        <option value="theme-lavender">Soft Lavender</option>
+                        <option value="theme-sky">Calm Sky</option>
+                        <option value="theme-dark">High Contrast Dark</option>
+                    </select>
+                </div>
+
+                <div class="tool-group">
+                    <label for="voiceSpeed">🗣️ Audio Speed:</label>
+                    <input type="range" id="voiceSpeed" min="0.6" max="1.1" step="0.05" value="0.85" class="tool-slider">
+                    <span id="speedVal">0.85x</span>
+                </div>
+
+                <div class="tool-group">
+                    <button id="testVoiceBtn" class="btn btn-sm btn-secondary">🔊 Test Voice</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation: Class 1 vs Class 2 Switcher -->
+    <div class="class-nav-bar">
+        <div class="container class-nav-container">
+            <button id="navClass1" class="class-tab active" data-class="class1">
+                <span class="tab-badge">Class 1</span>
+                <span class="tab-title">Letters Aa, Bb, Cc</span>
+                <span class="tab-subtitle">Short Vowel /æ/ & Consonants /b/, /k/</span>
+            </button>
+            <button id="navClass2" class="class-tab" data-class="class2">
+                <span class="tab-badge">Class 2</span>
+                <span class="tab-title">Letters Dd, Ee, Ff</span>
+                <span class="tab-subtitle">Consonant /d/, Short Vowel /ɛ/ & Consonant /f/</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Active Class Content Container -->
+    <main class="container main-content">
+
+        <!-- Progress Stepper (5 Orton-Gillingham Steps) -->
+        <div class="og-stepper">
+            <div class="stepper-track">
+                <button class="step-btn active" data-step="1">
+                    <span class="step-num">1</span>
+                    <span class="step-label">Visual & Auditory Intro</span>
+                </button>
+                <button class="step-btn" data-step="2">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Kinesthetic Tracing</span>
+                </button>
+                <button class="step-btn" data-step="3">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Syllable Blending</span>
+                </button>
+                <button class="step-btn" data-step="4">
+                    <span class="step-num">4</span>
+                    <span class="step-label">Auditory Game</span>
+                </button>
+                <button class="step-btn" data-step="5">
+                    <span class="step-num">5</span>
+                    <span class="step-label">Dictation & Reading</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Class Header Banner -->
+        <div id="classHeader" class="class-header-card">
+            <div class="class-header-info">
+                <span class="class-pill" id="classPill">Week 1 • Class 1</span>
+                <h2 id="classTitle" class="class-main-title">Class 1: Exploring Letters Aa, Bb, Cc</h2>
+                <p id="classDesc" class="class-desc">In this class, we use visual, auditory, and kinesthetic paths to learn the vowel <strong>Aa</strong> and consonants <strong>Bb</strong> and <strong>Cc</strong>.</p>
+            </div>
+            <div class="class-header-actions">
+                <button id="btnReadClassHeader" class="btn btn-audio btn-lg">
+                    <span class="icon">🔊</span> Listen to Instruction
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== STEP 1: VISUAL & AUDITORY LETTER INTRO ==================== -->
+        <section id="stepSection1" class="step-section active">
+            <div class="instruction-box">
+                <div class="instruction-icon">💡</div>
+                <div class="instruction-content">
+                    <h3>Step 1: Visual & Auditory Link (1-Vocalization Rule)</h3>
+                    <p id="instStep1Text">Click on each letter card below. Hear the letter name spoken <strong>only once</strong>, followed by its key sound and picture anchor. Watch how vowels are highlighted in warm coral and consonants in ocean blue!</p>
+                </div>
+                <button class="btn btn-audio btn-sm speak-inst-btn" data-target="instStep1Text">🔊 Listen</button>
+            </div>
+
+            <!-- Letter Cards Grid -->
+            <div id="letterCardsGrid" class="cards-grid">
+                <!-- Dynamically populated per class -->
+            </div>
+
+            <!-- Dyslexia Special Feature: b/d Confusion Visual Helper (shows dynamically when B or D is focused) -->
+            <div id="bdConfusionCard" class="bd-helper-card hidden">
+                <div class="bd-helper-header">
+                    <span class="icon">🧠</span> Dyslexia Strategy: Distinguishing 'b' vs 'd'
+                </div>
+                <div class="bd-helper-body">
+                    <div class="bd-item">
+                        <div class="bd-letter">b</div>
+                        <div class="bd-desc"><strong>Bat & Ball:</strong> 'b' starts with a straight bat down, then the round ball!</div>
+                    </div>
+                    <div class="bd-item">
+                        <div class="bd-letter">d</div>
+                        <div class="bd-desc"><strong>Door & Knob:</strong> 'd' makes the round doorknob first, then goes straight up!</div>
+                    </div>
+                </div>
+                <button class="btn btn-audio btn-sm speak-inst-btn" data-text="Dyslexia Strategy for B and D. Letter B starts with a straight bat down, then a round ball. Letter D starts with a round doorknob first, then goes straight up.">🔊 Listen Strategy</button>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 2: KINESTHETIC & TACTILE TRACING ==================== -->
+        <section id="stepSection2" class="step-section">
+            <div class="instruction-box">
+                <div class="instruction-icon">🎨</div>
+                <div class="instruction-content">
+                    <h3>Step 2: Multi-Sensory Kinesthetic Tracing</h3>
+                    <p id="instStep2Text">Choose a letter below. Trace over the directional guide lines using your mouse or touch finger. Listen to the tactile audio chimes as you trace!</p>
+                </div>
+                <button class="btn btn-audio btn-sm speak-inst-btn" data-target="instStep2Text">🔊 Listen</button>
+            </div>
+
+            <!-- Tracing Selector Buttons -->
+            <div id="tracingLetterSelector" class="letter-selector-bar">
+                <!-- Dynamically populated letter buttons -->
+            </div>
+
+            <!-- Tracing Canvas Area -->
+            <div class="tracing-workspace">
+                <div class="canvas-card">
+                    <div class="canvas-toolbar">
+                        <div class="tool-item">
+                            <span>Stroke Color:</span>
+                            <button class="color-dot active" style="background:#2563EB;" data-color="#2563EB"></button>
+                            <button class="color-dot" style="background:#E11D48;" data-color="#E11D48"></button>
+                            <button class="color-dot" style="background:#059669;" data-color="#059669"></button>
+                            <button class="color-dot" style="background:#D97706;" data-color="#D97706"></button>
+                        </div>
+                        <div class="tool-item">
+                            <button id="btnClearCanvas" class="btn btn-sm btn-secondary">🗑️ Clear Canvas</button>
+                            <button id="btnPlayTraceAudio" class="btn btn-sm btn-audio">🔊 Sound Letter</button>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <!-- Background Guide Template -->
+                        <div id="canvasGuideText" class="canvas-guide-text">Aa</div>
+                        <canvas id="tracingCanvas" width="600" height="380"></canvas>
+                    </div>
+
+                    <div class="tracing-footer">
+                        <span id="tracingTipText" class="tracing-tip">✨ Follow the dotted arrows! Start from top to bottom.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 3: SYLLABLE BLENDING BOARD ==================== -->
+        <section id="stepSection3" class="step-section">
+            <div class="instruction-box">
+                <div class="instruction-icon">🧩</div>
+                <div class="instruction-content">
+                    <h3>Step 3: Syllable Decoding & Blending Board</h3>
+                    <p id="instStep3Text">Practice reading syllables made with our class letters! Click individual letter tiles to sound out each phoneme once, then press <strong>Blend Syllable</strong> to hear the full blended sound smoothly.</p>
+                </div>
+                <button class="btn btn-audio btn-sm speak-inst-btn" data-target="instStep3Text">🔊 Listen</button>
+            </div>
+
+            <!-- Syllable Selection Cards Grid -->
+            <div class="syllables-container">
+                <div class="syllable-picker-panel">
+                    <h4>Select a Syllable for Reading Practice:</h4>
+                    <div id="syllableList" class="syllable-badge-list">
+                        <!-- Dynamically filled with syllables -->
+                    </div>
+                </div>
+
+                <!-- Interactive Blending Deck -->
+                <div class="blending-deck">
+                    <div class="deck-header">
+                        <span id="currentSyllableTitle" class="deck-title">Syllable: ab</span>
+                        <button id="btnReadSyllableInst" class="btn btn-audio btn-sm">🔊 Listen Full Syllable</button>
+                    </div>
+
+                    <!-- Individual Sound Tiles -->
+                    <div id="soundTilesContainer" class="sound-tiles-row">
+                        <!-- Tiles generated dynamically -->
+                    </div>
+
+                    <!-- Blend Action Slider/Button -->
+                    <div class="blend-action-row">
+                        <button id="btnBlendSyllable" class="btn btn-primary btn-xl">
+                            <span class="icon">🚀</span> Blend & Read Syllable
+                        </button>
+                    </div>
+
+                    <!-- Visual Sound Waveform Feedback Indicator -->
+                    <div id="audioWaveIndicator" class="audio-wave-box hidden">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <span id="waveText" class="wave-label">Vocalizing cleanly...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 4: AUDITORY DISCRIMINATION GAME ==================== -->
+        <section id="stepSection4" class="step-section">
+            <div class="instruction-box">
+                <div class="instruction-icon">🎧</div>
+                <div class="instruction-content">
+                    <h3>Step 4: Auditory Discrimination & Sound Matching</h3>
+                    <p id="instStep4Text">Press <strong>Play Sound</strong> to hear a letter name or sound vocalized <strong>once</strong>. Then click the matching letter card!</p>
+                </div>
+                <button class="btn btn-audio btn-sm speak-inst-btn" data-target="instStep4Text">🔊 Listen</button>
+            </div>
+
+            <div class="game-card">
+                <div class="game-header">
+                    <div class="score-badge">⭐ Score: <span id="gameScore">0</span></div>
+                    <div class="streak-badge">🔥 Streak: <span id="gameStreak">0</span></div>
+                </div>
+
+                <div class="game-prompt-area">
+                    <button id="btnPlayGamePrompt" class="btn btn-primary btn-xl pulse">
+                        <span class="icon">🔊</span> Click to Hear Target Sound
+                    </button>
+                    <p class="prompt-hint">Listen carefully: Which letter makes this sound?</p>
+                </div>
+
+                <div id="gameOptionsGrid" class="game-options-grid">
+                    <!-- Option cards populated dynamically -->
+                </div>
+
+                <div id="gameFeedbackBox" class="feedback-box hidden">
+                    <div id="feedbackText" class="feedback-text">Great job! 🎉</div>
+                    <button id="btnNextQuestion" class="btn btn-success btn-lg">Next Sound ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== STEP 5: DICTATION & READING FLUENCY ==================== -->
+        <section id="stepSection5" class="step-section">
+            <div class="instruction-box">
+                <div class="instruction-icon">✍️</div>
+                <div class="instruction-content">
+                    <h3>Step 5: Multisensory Dictation & Syllable Builder</h3>
+                    <p id="instStep5Text">Listen to the target syllable. Tap the on-screen letter keys to build the syllable step-by-step!</p>
+                </div>
+                <button class="btn btn-audio btn-sm speak-inst-btn" data-target="instStep5Text">🔊 Listen</button>
+            </div>
+
+            <div class="dictation-workspace">
+                <div class="dictation-card">
+                    <div class="dictation-prompt">
+                        <button id="btnPlayDictationSound" class="btn btn-audio btn-lg">
+                            <span class="icon">🔊</span> Listen Target Syllable
+                        </button>
+                        <p>Target Syllable to Spell:</p>
+                        <div id="dictationTargetSlot" class="dictation-target-blur">???</div>
+                    </div>
+
+                    <!-- Answer Slots -->
+                    <div id="dictationAnswerSlots" class="answer-slots-row">
+                        <!-- Slots generated dynamically -->
+                    </div>
+
+                    <!-- Dyslexic On-Screen Tactile Keyboard -->
+                    <div id="tactileKeyboard" class="tactile-keyboard">
+                        <!-- Keyboard keys populated dynamically -->
+                    </div>
+
+                    <div class="dictation-actions">
+                        <button id="btnCheckDictation" class="btn btn-primary btn-lg">Check Answer ✔️</button>
+                        <button id="btnResetDictation" class="btn btn-secondary btn-lg">Clear Slots 🔄</button>
+                    </div>
+
+                    <div id="dictationFeedback" class="feedback-box hidden">
+                        <!-- Feedback content -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Certificate / Class Completion Modal -->
+    <div id="completionModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>🌟 Class Completed!</h2>
+            </div>
+            <div class="modal-body">
+                <p id="completionMessage">Fantastic effort! You completed all 5 multi-sensory steps for this class!</p>
+                <div class="certificate-badge">
+                    <span class="cert-icon">🎓</span>
+                    <span id="certTitle">Class 1 Dyslexia Reader Star</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCloseModal" class="btn btn-primary btn-lg">Continue Learning 🎉</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
